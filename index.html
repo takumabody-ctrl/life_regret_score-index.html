@@ -445,12 +445,7 @@ footer .brand strong{color:var(--purple);font-family:'Orbitron',sans-serif;lette
       <button class="opt-btn" data-fear="people">大切な人を大切にできなかったこと</button>
       <button class="opt-btn" data-fear="honest">自分に正直に生きられなかったこと</button>
     </div>
-  </div>
-
-  <div class="field">
-    <div class="field-label">10年前の自分に言えるとしたら？</div>
-    <div class="field-help">任意。結果画面で「未来の自分への言葉」として使用</div>
-    <textarea class="free-input" id="pastSelf" placeholder="例：あの仕事、やってよかったよ。怖がらなくていい。"></textarea>
+    <div class="field-help" style="margin-top:14px">※ 自分が本当に大切にしたいことを言語化するワークは、診断結果の最後にある「弔辞ワーク」で行います</div>
   </div>
 
   <div class="btn-row">
@@ -670,8 +665,7 @@ const STATE = {
   stage:null,
   miss:new Set(),
   answers:{A:[null,null,null,null,null,null,null],B:[null,null,null,null,null,null,null],C:[null,null,null,null,null,null,null],D:[null,null,null,null,null,null,null]},
-  fear:null,
-  pastSelf:''
+  fear:null
 };
 
 /* =================== HELPERS =================== */
@@ -813,10 +807,6 @@ function initStep3(){
     b.classList.add('active');
     STATE.fear = b.dataset.fear;
     validateStep3();
-  });
-
-  $('pastSelf').addEventListener('input', (e) => {
-    STATE.pastSelf = e.target.value.trim();
   });
 
   $('back3').addEventListener('click', () => goStep(2));
@@ -1240,11 +1230,6 @@ function renderMessage(A,B,C,D){
     D: `お母さんに電話した？\n\nあの頃、忙しいのは分かる。\nでも、電話1本は10分で済んだ。\n\n今、お母さんはもういない。\nあの時の10分が、ずっと\n頭を離れない。\n\n頼む。\n今日、電話してくれ。\n\n大切な人の時間は、\n思っているより、ずっと早く、\n終わる。`
   };
   msg = messagesByTop[top];
-
-  // Add user's own message from past if provided
-  if(STATE.pastSelf){
-    msg += `\n\n— 追伸 —\n10年前のあなたへの言葉：\n「${STATE.pastSelf}」\n\nそれを、今のあなたにも贈ろう。`;
-  }
 
   const body = $('msgBody');
   body.innerHTML = '<span class="cursor"></span>';
