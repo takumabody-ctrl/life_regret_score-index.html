@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人生の後悔スコア 診断 | LIFE REGRET SCORE ANALYZER</title>
+<meta name="description" content="80歳の自分は、今のあなたを見て何を思うか？ダニエル・ピンク「4種類の後悔」研究準拠の人生後悔リスク診断ツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;
+  --card:#0d1421;
+  --card2:#101a2b;
+  --border:#1e2d40;
+  --text:#f0f4f8;
+  --sub:#94a5b8;
+  --mute:#6b7a90;
+  --purple:#7c3aed;
+  --violet:#6d28d9;
+  --purple-deep:#4c1d95;
+  --gold:#d4a853;
+  --amber:#f59e0b;
+  --orange:#f97316;
+  --red:#ef4444;
+  --green:#22c55e;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;line-height:1.7;overflow-x:hidden}
+body{max-width:480px;margin:0 auto;padding:0 0 60px;position:relative}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(124,58,237,0.12), transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(212,168,83,0.08), transparent 50%);
+}
+.en{font-family:'Orbitron',sans-serif;letter-spacing:.08em}
+.num{font-family:'Orbitron',sans-serif;font-weight:700}
+
+/* ============ HERO ============ */
+.hero{position:relative;z-index:1;padding:30px 20px 24px;text-align:center;border-bottom:1px solid var(--border)}
+.label-en{display:inline-block;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.25em;color:var(--gold);padding:5px 14px;border:1px solid rgba(212,168,83,.4);border-radius:30px;margin-bottom:18px;background:rgba(212,168,83,.05)}
+.hero-visual{display:flex;justify-content:center;margin:10px 0 18px;filter:drop-shadow(0 0 20px rgba(124,58,237,.3))}
+.hero-visual svg{width:200px;height:auto}
+.hero h1{font-size:30px;font-weight:900;letter-spacing:.04em;line-height:1.25;background:linear-gradient(135deg,#f0f4f8 0%,#d4a853 50%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+.hero h1 span{display:inline-block;font-size:24px}
+.hero .sub{font-size:13px;color:var(--sub);letter-spacing:.04em;line-height:1.8;margin-bottom:18px}
+.impact-box{background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(212,168,83,.05));border:1px solid rgba(124,58,237,.25);border-radius:12px;padding:14px;text-align:left}
+.impact-box .imp-line{font-size:11px;color:var(--sub);line-height:1.7;padding:4px 0;border-bottom:1px dashed rgba(148,165,184,.15)}
+.impact-box .imp-line:last-child{border-bottom:none}
+.impact-box .imp-line strong{color:var(--gold);font-family:'Orbitron',sans-serif;font-weight:700}
+.impact-box .imp-src{font-size:9px;color:var(--mute);display:block;margin-top:2px}
+
+/* ============ PROGRESS ============ */
+.progress{display:flex;gap:6px;padding:18px 20px 6px;position:relative;z-index:1}
+.prog-seg{flex:1;height:5px;background:#1a2436;border-radius:3px;overflow:hidden;position:relative}
+.prog-seg.active{background:linear-gradient(90deg,#7c3aed,#d4a853);box-shadow:0 0 14px rgba(124,58,237,.6)}
+.prog-step-label{display:flex;justify-content:space-between;padding:6px 20px 14px;font-size:10px;color:var(--mute);font-family:'Orbitron',sans-serif;letter-spacing:.1em}
+.prog-step-label span.active{color:var(--gold)}
+
+/* ============ STEPS ============ */
+.step{padding:8px 20px 40px;position:relative;z-index:1}
+.step-title{font-size:11px;color:var(--gold);font-family:'Orbitron',sans-serif;letter-spacing:.2em;margin-bottom:8px}
+.step h2{font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.5}
+.step .step-lead{font-size:12px;color:var(--sub);margin-bottom:24px;line-height:1.7}
+
+.field{margin-bottom:26px}
+.field-label{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.field-label::before{content:'';width:3px;height:14px;background:linear-gradient(180deg,#7c3aed,#d4a853);border-radius:2px}
+.field-help{font-size:11px;color:var(--mute);margin-bottom:10px;margin-left:11px}
+
+/* Slider */
+.slider-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.slider-val{text-align:center;font-family:'Orbitron',sans-serif;font-size:32px;font-weight:700;color:var(--gold);text-shadow:0 0 16px rgba(212,168,83,.5);line-height:1}
+.slider-unit{font-size:13px;color:var(--sub);margin-left:4px}
+.slider-meta{text-align:center;font-size:11px;color:var(--sub);margin:6px 0 14px}
+.slider-meta strong{color:var(--purple);font-family:'Orbitron',sans-serif}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:#1a2436;border-radius:3px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#d4a853,#7c3aed);box-shadow:0 0 14px rgba(124,58,237,.7);cursor:pointer;border:2px solid #fff}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#d4a853,#7c3aed);box-shadow:0 0 14px rgba(124,58,237,.7);cursor:pointer;border:2px solid #fff}
+
+/* Option buttons */
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt-grid.single{grid-template-columns:1fr}
+.opt-btn{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 10px;font-size:12px;color:var(--text);font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:all .2s;text-align:center;line-height:1.4;font-weight:500}
+.opt-btn:hover{border-color:var(--purple)}
+.opt-btn.active{background:rgba(124,58,237,.15);border-color:#7c3aed;color:#f0f4f8;box-shadow:0 0 24px rgba(124,58,237,.35),inset 0 0 12px rgba(124,58,237,.08)}
+
+/* Question card */
+.axis-header{margin:30px 0 14px;padding:14px 16px;background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(212,168,83,.05));border-left:3px solid var(--purple);border-radius:6px}
+.axis-name{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.axis-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.axis-desc{font-size:11px;color:var(--sub);line-height:1.6}
+.axis-src{font-size:9px;color:var(--mute);margin-top:6px;font-style:italic}
+
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px}
+.qnum{font-family:'Orbitron',sans-serif;font-size:10px;color:var(--purple);letter-spacing:.1em;margin-bottom:6px}
+.qtext{font-size:13px;font-weight:500;line-height:1.6;margin-bottom:12px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qopt{background:#0a0e1a;border:1px solid var(--border);border-radius:8px;padding:9px 6px;font-size:11px;color:var(--sub);cursor:pointer;transition:all .15s;text-align:center;line-height:1.3}
+.qopt:hover{border-color:var(--violet)}
+.qopt.active{background:rgba(124,58,237,.2);border-color:var(--purple);color:#fff;font-weight:700;box-shadow:0 0 14px rgba(124,58,237,.4)}
+
+/* Free input */
+.free-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-size:13px;font-family:'Noto Sans JP',sans-serif;resize:none;min-height:60px;line-height:1.6}
+.free-input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 14px rgba(124,58,237,.3)}
+
+/* Life clock mini */
+.life-clock-mini{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.life-clock-mini svg{width:80px;height:80px;flex-shrink:0}
+.lcm-info{flex:1}
+.lcm-label{font-size:10px;color:var(--mute);font-family:'Orbitron',sans-serif;letter-spacing:.1em;margin-bottom:2px}
+.lcm-val{font-family:'Orbitron',sans-serif;font-size:24px;font-weight:700;color:var(--gold);line-height:1.1}
+.lcm-sub{font-size:11px;color:var(--sub);margin-top:4px}
+
+/* Buttons */
+.btn-row{display:flex;gap:10px;margin-top:30px}
+.btn{flex:1;padding:14px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;border:none;transition:all .2s;letter-spacing:.05em}
+.btn-prev{background:transparent;border:1px solid var(--border);color:var(--sub)}
+.btn-prev:hover{border-color:var(--purple);color:var(--text)}
+.btn-next{background:linear-gradient(135deg,#7c3aed,#d4a853);color:#fff;box-shadow:0 4px 20px rgba(124,58,237,.4)}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(124,58,237,.55)}
+.btn-next:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-final{background:linear-gradient(135deg,#7c3aed,#ef4444);color:#fff;box-shadow:0 4px 20px rgba(239,68,68,.4)}
+
+/* ============ RESULT ============ */
+#result{padding:30px 20px 50px;position:relative;z-index:1}
+.r-header{text-align:center;margin-bottom:24px}
+.r-label{display:inline-block;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.25em;color:var(--gold);padding:5px 14px;border:1px solid rgba(212,168,83,.4);border-radius:30px;margin-bottom:14px}
+.r-title{font-size:22px;font-weight:900;letter-spacing:.04em;line-height:1.3;background:linear-gradient(135deg,#f0f4f8,#d4a853,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.r-sub{font-size:12px;color:var(--sub)}
+
+/* Section 1: Life clock + total score */
+.section{margin-bottom:36px}
+.sec-num{display:inline-block;font-family:'Orbitron',sans-serif;font-size:11px;color:var(--gold);letter-spacing:.2em;padding:3px 10px;border:1px solid rgba(212,168,83,.4);border-radius:20px;margin-bottom:10px;background:rgba(212,168,83,.05)}
+.sec-title{font-size:17px;font-weight:700;margin-bottom:14px;line-height:1.5}
+
+.life-clock-big{display:flex;flex-direction:column;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px 18px;margin-bottom:18px}
+.life-clock-big svg{width:200px;height:200px;margin-bottom:6px}
+.lcb-bottom-text{text-align:center;font-size:12px;color:var(--sub);line-height:1.7}
+.lcb-bottom-text strong{color:var(--gold);font-family:'Orbitron',sans-serif}
+
+.total-score-box{background:linear-gradient(135deg,var(--card),#1a0d3a);border:1px solid var(--purple);border-radius:16px;padding:24px 18px;text-align:center;box-shadow:0 0 40px rgba(124,58,237,.25),inset 0 0 30px rgba(124,58,237,.04)}
+.tsb-label{font-size:11px;color:var(--sub);font-family:'Orbitron',sans-serif;letter-spacing:.2em;margin-bottom:10px}
+.tsb-score{font-family:'Orbitron',sans-serif;font-size:72px;font-weight:900;line-height:1;color:var(--purple);text-shadow:0 0 30px rgba(124,58,237,.7);margin-bottom:6px;display:flex;align-items:baseline;justify-content:center;gap:4px}
+.tsb-score .pt{font-size:24px;font-weight:500;color:var(--sub)}
+.tsb-risk{font-size:13px;font-weight:700;margin:8px 0 4px;letter-spacing:.05em}
+.tsb-msg{font-size:11px;color:var(--sub);line-height:1.7}
+
+/* Section 2: Radar chart */
+.radar-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center}
+.radar-wrap svg{width:100%;max-width:320px;height:auto}
+.radar-legend{display:flex;justify-content:center;gap:18px;font-size:10px;color:var(--sub);margin-top:8px}
+.legend-mark{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.legend-you{background:#7c3aed}
+.legend-avg{background:transparent;border-top:2px dashed #d4a853}
+
+/* Section 3: 4-axis bars */
+.axis-bar-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px}
+.abc-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}
+.abc-name{font-size:13px;font-weight:700}
+.abc-en{font-size:9px;color:var(--mute);font-family:'Orbitron',sans-serif;letter-spacing:.15em;display:block;margin-top:2px}
+.abc-score{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:700}
+.abc-bar{height:8px;background:#1a2436;border-radius:4px;overflow:hidden;margin-bottom:8px}
+.abc-fill{height:100%;border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.3,1)}
+.abc-status{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.abc-tag{font-weight:700;letter-spacing:.05em}
+.abc-yuyo{color:var(--sub);font-size:10px;line-height:1.5}
+
+/* Section 4: Timeline */
+.timeline-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px 16px;position:relative}
+.timeline-svg-wrap{position:relative}
+.tl-svg{display:block;margin:0 auto 0;height:540px;width:60px}
+.tl-points{position:absolute;top:0;left:80px;right:8px;height:540px}
+.tl-point{position:absolute;left:0;right:0;opacity:0}
+.tl-point.show{animation:tlFade .6s ease forwards}
+@keyframes tlFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tl-age{font-family:'Orbitron',sans-serif;font-size:11px;color:var(--gold);letter-spacing:.1em;margin-bottom:3px}
+.tl-msg{font-size:12px;color:var(--text);line-height:1.5;background:rgba(124,58,237,.08);padding:8px 10px;border-radius:8px;border-left:2px solid var(--purple)}
+.tl-msg.final{background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(124,58,237,.1));border-left-color:var(--red)}
+.tl-footer{margin-top:14px;text-align:center;font-size:12px;color:var(--gold);font-weight:700;padding:10px;background:rgba(212,168,83,.08);border-radius:8px}
+
+/* Section 5: Recoverable boundary */
+.boundary-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 18px}
+.bw-head{text-align:center;margin-bottom:16px}
+.bw-age{font-family:'Orbitron',sans-serif;font-size:13px;color:var(--gold);letter-spacing:.1em}
+.bw-row{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed rgba(148,165,184,.15)}
+.bw-row:last-child{border-bottom:none}
+.bw-icon{flex-shrink:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.bw-icon.ok{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.4)}
+.bw-icon.urgent{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.4)}
+.bw-info{flex:1}
+.bw-name{font-size:12px;font-weight:700;margin-bottom:2px}
+.bw-detail{font-size:10px;color:var(--sub);line-height:1.5}
+.bw-warn{margin-top:14px;text-align:center;font-size:11px;color:var(--amber);padding:10px;background:rgba(245,158,11,.06);border-radius:8px;border:1px solid rgba(245,158,11,.2)}
+
+/* Section 6: Type */
+.type-card{perspective:1200px;height:auto;min-height:240px}
+.type-inner{position:relative;width:100%;background:linear-gradient(135deg,var(--card),#1a0d3a);border:1px solid var(--purple);border-radius:16px;padding:22px 18px;box-shadow:0 0 40px rgba(124,58,237,.25);transform-style:preserve-3d;transform:rotateY(90deg);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.3,1),opacity .4s}
+.type-inner.show{transform:rotateY(0);opacity:1}
+.type-label{font-family:'Orbitron',sans-serif;font-size:10px;color:var(--gold);letter-spacing:.2em;margin-bottom:8px}
+.type-name{font-size:22px;font-weight:900;background:linear-gradient(135deg,#f0f4f8,#d4a853);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.type-en{font-family:'Orbitron',sans-serif;font-size:10px;color:var(--mute);letter-spacing:.15em;margin-bottom:14px}
+.type-desc{font-size:12px;color:var(--text);line-height:1.8}
+
+/* Section 7: Message from 80yo */
+.message-from-future{background:linear-gradient(135deg,#0d1421,#1a0d3a);border:1px solid var(--purple);border-radius:16px;padding:36px 22px 28px;position:relative;box-shadow:0 0 40px rgba(124,58,237,.3),inset 0 0 30px rgba(124,58,237,.05)}
+.message-from-future::before{content:'FROM: 80歳の自分';position:absolute;top:-12px;left:20px;background:#7c3aed;color:#fff;font-size:10px;padding:3px 12px;border-radius:20px;font-family:'Noto Sans JP',sans-serif;letter-spacing:.1em;font-weight:700;box-shadow:0 0 14px rgba(124,58,237,.6)}
+.message-from-future::after{content:'TO: 今の自分';position:absolute;top:-12px;right:20px;background:#0d1421;color:var(--gold);font-size:10px;padding:3px 12px;border-radius:20px;font-family:'Noto Sans JP',sans-serif;letter-spacing:.1em;font-weight:700;border:1px solid var(--gold)}
+.msg-body{font-size:14px;line-height:2;color:var(--text);white-space:pre-wrap;min-height:200px;font-weight:500}
+.msg-body .cursor{display:inline-block;width:8px;height:18px;background:var(--gold);vertical-align:middle;margin-left:2px;animation:blink 1s infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+/* Section 8: 30day plan */
+.plan-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 18px}
+.plan-lead{font-size:11px;color:var(--gold);font-family:'Orbitron',sans-serif;letter-spacing:.1em;margin-bottom:14px;text-align:center}
+.plan-section{margin-bottom:18px}
+.plan-section:last-child{margin-bottom:0}
+.plan-period{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(124,58,237,.2)}
+.plan-period .pp-icon{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--purple);box-shadow:0 0 8px var(--purple)}
+.plan-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.plan-check{flex-shrink:0;width:20px;height:20px;border:1.5px solid var(--mute);border-radius:5px;display:flex;align-items:center;justify-content:center;transition:all .2s;background:#0a0e1a;margin-top:2px}
+.plan-item.done .plan-check{background:var(--green);border-color:var(--green);box-shadow:0 0 12px rgba(34,197,94,.5)}
+.plan-check svg{width:14px;height:14px;display:block}
+.plan-check svg path{stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+.plan-item.done .plan-check svg path{animation:checkDraw .3s ease forwards}
+@keyframes checkDraw{to{stroke-dashoffset:0}}
+.plan-text{flex:1;font-size:12px;line-height:1.6;color:var(--text)}
+.plan-item.done .plan-text{color:var(--sub);text-decoration:line-through}
+
+/* Eulogy work */
+.eulogy-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 18px}
+.eulogy-lead{font-size:12px;color:var(--text);margin-bottom:6px;line-height:1.6;font-weight:600}
+.eulogy-sub{font-size:11px;color:var(--sub);margin-bottom:12px;line-height:1.6}
+
+/* Print/Share */
+.action-row{display:flex;gap:8px;margin:24px 0 14px;flex-wrap:wrap}
+.action-btn{flex:1;min-width:130px;padding:13px 10px;border-radius:10px;font-size:12px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.action-btn:hover{border-color:var(--purple);box-shadow:0 0 14px rgba(124,58,237,.3)}
+.action-btn.x-btn{background:#000;border-color:#222}
+.action-btn.print-btn{background:linear-gradient(135deg,var(--purple),var(--violet));border:none;color:#fff}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(80px);background:var(--purple);color:#fff;padding:10px 22px;border-radius:30px;font-size:12px;font-weight:700;box-shadow:0 6px 20px rgba(124,58,237,.5);z-index:99;opacity:0;transition:all .3s}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* Footer */
+footer{padding:30px 20px 0;border-top:1px solid var(--border);font-size:10px;color:var(--mute);line-height:1.8;position:relative;z-index:1;margin-top:40px}
+footer .disclaim{background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.15);border-radius:8px;padding:12px;margin-bottom:14px}
+footer .help-line{text-align:center;color:var(--gold);margin-bottom:14px;font-size:11px;font-weight:700}
+footer .brand{text-align:center;padding-top:12px;border-top:1px dashed rgba(148,165,184,.15)}
+footer .brand strong{color:var(--purple);font-family:'Orbitron',sans-serif;letter-spacing:.1em}
+
+/* ============ ANIMATIONS ============ */
+@keyframes starTwinkle{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+.star{animation:starTwinkle 3s ease-in-out infinite;transform-origin:center}
+@keyframes sandFall{0%{transform:translateY(0);opacity:1}90%{transform:translateY(60px);opacity:.3}100%{transform:translateY(75px);opacity:0}}
+.sand-particle{animation:sandFall 1.6s ease-in infinite}
+@keyframes breathe{0%,100%{transform:translate(185px,120px) scale(1)}50%{transform:translate(185px,118px) scale(1.02)}}
+.figure{animation:breathe 4s ease-in-out infinite;transform-origin:center}
+@keyframes gazeFlash{0%,80%,100%{opacity:.5}40%{opacity:1}}
+.gaze-line{animation:gazeFlash 3s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.3;rx:20;ry:8}50%{opacity:.6;rx:28;ry:12}}
+.glow-pulse{animation:glowPulse 3s ease-in-out infinite}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.timeline-line{stroke-dasharray:500;stroke-dashoffset:500;animation:drawLine 2s ease forwards .3s}
+
+/* Print */
+@media print{
+  body{max-width:100%;background:#fff;color:#000}
+  body::before{display:none}
+  .hero,.progress,.prog-step-label,#step1,#step2,#step3,.action-row,footer{display:none!important}
+  #result{padding:20px}
+  *{color:#000!important;background:#fff!important;border-color:#ccc!important;box-shadow:none!important;text-shadow:none!important}
+  .tsb-score,.lcm-val,.lcb-bottom-text strong,.abc-score,.tl-age,.bw-age,.type-name,.plan-period,.plan-lead{color:#7c3aed!important}
+  .type-inner{transform:none!important;opacity:1!important}
+  .msg-body{color:#000!important}
+}
+
+@media (max-width:380px){
+  .hero h1{font-size:26px}
+  .tsb-score{font-size:60px}
+  .qopts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="label-en">LIFE REGRET SCORE ANALYZER</div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="topSand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#d4a853" stop-opacity="0.4"/>
+        </linearGradient>
+        <linearGradient id="bottomSand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4c1d95" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#1e2d40" stop-opacity="0.9"/>
+        </linearGradient>
+        <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d4a853" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#d4a853" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="purpleGlow">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- 星 -->
+      <circle cx="30" cy="20" r="1.5" fill="#d4a853" opacity="0.7" class="star"/>
+      <circle cx="80" cy="10" r="1" fill="#f0f4f8" opacity="0.5" class="star" style="animation-delay:-0.8s"/>
+      <circle cx="160" cy="25" r="1.5" fill="#d4a853" opacity="0.6" class="star" style="animation-delay:-1.6s"/>
+      <circle cx="210" cy="15" r="1" fill="#f0f4f8" opacity="0.4" class="star" style="animation-delay:-2.4s"/>
+      <circle cx="50" cy="40" r="1" fill="#7c3aed" opacity="0.6" class="star" style="animation-delay:-0.4s"/>
+      <circle cx="190" cy="45" r="1.5" fill="#d4a853" opacity="0.5" class="star" style="animation-delay:-1.2s"/>
+      <!-- 砂時計枠 -->
+      <path d="M75,15 L165,15 L130,105 L165,195 L75,195 L110,105 Z" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" filter="url(#purpleGlow)"/>
+      <!-- 上部の砂 -->
+      <path d="M80,20 L160,20 L126,100 L114,100 Z" fill="url(#topSand)" opacity="0.8"/>
+      <circle cx="110" cy="40" r="1.5" fill="#d4a853" opacity="0.9"/>
+      <circle cx="130" cy="55" r="1" fill="#f59e0b" opacity="0.7"/>
+      <circle cx="120" cy="70" r="1.5" fill="#d4a853" opacity="0.8"/>
+      <circle cx="140" cy="50" r="1" fill="#f0f4f8" opacity="0.6"/>
+      <circle cx="105" cy="80" r="1" fill="#d4a853" opacity="0.7"/>
+      <!-- くびれ -->
+      <ellipse cx="120" cy="105" rx="6" ry="3" fill="#d4a853" opacity="1" filter="url(#purpleGlow)"/>
+      <circle cx="120" cy="108" r="2" fill="#d4a853" opacity="0.9" class="sand-particle"/>
+      <circle cx="119" cy="108" r="1.5" fill="#f59e0b" opacity="0.7" class="sand-particle" style="animation-delay:-0.5s"/>
+      <!-- 下部の砂 -->
+      <path d="M114,110 L126,110 L158,188 L82,188 Z" fill="url(#bottomSand)" opacity="0.9"/>
+      <!-- 人 -->
+      <g class="figure">
+        <circle cx="0" cy="-25" r="8" fill="#7c3aed" opacity="0.7"/>
+        <rect x="-5" y="-17" width="10" height="20" rx="3" fill="#7c3aed" opacity="0.7"/>
+        <line x1="0" y1="-38" x2="0" y2="-50" stroke="#d4a853" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.8" class="gaze-line"/>
+      </g>
+      <!-- グロー -->
+      <ellipse cx="120" cy="105" rx="20" ry="8" fill="url(#starGlow)" opacity="0.4" class="glow-pulse"/>
+    </svg>
+  </div>
+  <h1>人生の後悔スコア<br><span>診断</span></h1>
+  <p class="sub">80歳の自分は、<br>今のあなたを見て何を思うか？</p>
+  <div class="impact-box">
+    <div class="imp-line">世界105カ国・<strong>16,000人超</strong>の後悔を分析。<br>後悔は「基盤・勇気・道徳・つながり」の4種類に分類される<span class="imp-src">出典：Daniel Pink「The Power of Regret」2022年</span></div>
+    <div class="imp-line">人生の後悔 第1位「学び」<strong>57.1%</strong>／第2位「貯蓄」<strong>54.2%</strong><span class="imp-src">出典：公益財団法人 生命保険文化センター調査</span></div>
+    <div class="imp-line">死の床での最多後悔：<br>「自分に正直な人生を生きればよかった」<span class="imp-src">出典：Bronnie Ware「The Top Five Regrets of the Dying」</span></div>
+  </div>
+</header>
+
+<!-- ============ PROGRESS ============ -->
+<div class="progress">
+  <div class="prog-seg active" id="ps1"></div>
+  <div class="prog-seg" id="ps2"></div>
+  <div class="prog-seg" id="ps3"></div>
+</div>
+<div class="prog-step-label">
+  <span id="psl1" class="active">STEP 01</span>
+  <span id="psl2">STEP 02</span>
+  <span id="psl3">STEP 03</span>
+</div>
+
+<!-- ============ STEP 1 ============ -->
+<section id="step1" class="step">
+  <div class="step-title">STEP 01 / BASIC INFO</div>
+  <h2>あなたの基本情報</h2>
+  <p class="step-lead">残り時間と人生ステージから、後悔リスクを正確に計算します。</p>
+
+  <div class="field">
+    <div class="field-label">現在の年齢</div>
+    <div class="slider-wrap">
+      <div class="slider-val"><span id="ageVal">32</span><span class="slider-unit">歳</span></div>
+      <div class="slider-meta">残り予測寿命（82歳基準）<strong id="restYears">50</strong>年</div>
+      <input type="range" id="ageRange" min="18" max="70" value="32" step="1">
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-label">人生ステージ</div>
+    <div class="opt-grid" id="stageGrid">
+      <button class="opt-btn" data-stage="student">学生・20代前半</button>
+      <button class="opt-btn" data-stage="single">社会人・独身</button>
+      <button class="opt-btn" data-stage="family">結婚・子育て期</button>
+      <button class="opt-btn" data-stage="mid">40〜50代・中堅</button>
+      <button class="opt-btn" data-stage="senior">60代以降</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-label">最も「やれていない」と感じること</div>
+    <div class="field-help">複数選択可。後悔タイプの重み付けに使用します</div>
+    <div class="opt-grid" id="missGrid">
+      <button class="opt-btn" data-miss="health">健康管理・運動</button>
+      <button class="opt-btn" data-miss="money">貯金・資産形成</button>
+      <button class="opt-btn" data-miss="learn">学び・スキルアップ</button>
+      <button class="opt-btn" data-miss="challenge">挑戦・やりたいこと</button>
+      <button class="opt-btn" data-miss="people">大切な人との時間</button>
+      <button class="opt-btn" data-miss="moral">誰かへの謝罪・感謝</button>
+      <button class="opt-btn" data-miss="self">自分に正直に生きること</button>
+      <button class="opt-btn" data-miss="none">特にない</button>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-next" id="toStep2" disabled>STEP 02 へ進む →</button>
+  </div>
+</section>
+
+<!-- ============ STEP 2 ============ -->
+<section id="step2" class="step" hidden>
+  <div class="step-title">STEP 02 / 4 TYPES OF REGRET</div>
+  <h2>4種類の後悔リスク診断</h2>
+  <p class="step-lead">全28問・各軸7問。直感で答えてください。<br>ダニエル・ピンク「The Power of Regret」準拠。</p>
+
+  <div id="questionsHost"></div>
+
+  <div class="btn-row">
+    <button class="btn btn-prev" id="back2">← 戻る</button>
+    <button class="btn btn-next" id="toStep3" disabled>STEP 03 へ進む →</button>
+  </div>
+</section>
+
+<!-- ============ STEP 3 ============ -->
+<section id="step3" class="step" hidden>
+  <div class="step-title">STEP 03 / FINAL REFLECTION</div>
+  <h2>人生全体の振り返り</h2>
+  <p class="step-lead">最後の数問で、あなたの本当の恐れを明らかにします。</p>
+
+  <div class="field">
+    <div class="field-label">あなたの人生時計</div>
+    <div class="life-clock-mini" id="lifeClockMini">
+      <!-- JS-rendered -->
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-label">最も恐れていることは？</div>
+    <div class="opt-grid single" id="fearGrid">
+      <button class="opt-btn" data-fear="nothing">死ぬ前に「何もできなかった」と後悔すること</button>
+      <button class="opt-btn" data-fear="someone">誰かへの後悔を持ったまま死ぬこと</button>
+      <button class="opt-btn" data-fear="dream">やりたいことをやれずに終わること</button>
+      <button class="opt-btn" data-fear="people">大切な人を大切にできなかったこと</button>
+      <button class="opt-btn" data-fear="honest">自分に正直に生きられなかったこと</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-label">10年前の自分に言えるとしたら？</div>
+    <div class="field-help">任意。結果画面で「未来の自分への言葉」として使用</div>
+    <textarea class="free-input" id="pastSelf" placeholder="例：あの仕事、やってよかったよ。怖がらなくていい。"></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-prev" id="back3">← 戻る</button>
+    <button class="btn btn-final" id="goDiagnose" disabled>🔮 後悔スコアを診断する</button>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<div id="result" hidden>
+  <div class="r-header">
+    <div class="r-label">DIAGNOSIS RESULT</div>
+    <div class="r-title">あなたの<br>人生の後悔スコア</div>
+    <div class="r-sub">80歳の自分からのメッセージ付き</div>
+  </div>
+
+  <!-- Section 1: Life clock + Total score -->
+  <div class="section">
+    <span class="sec-num">01</span>
+    <div class="sec-title">人生時計 ＆ 総合後悔リスクスコア</div>
+    <div class="life-clock-big" id="lifeClockBig"></div>
+    <div class="total-score-box">
+      <div class="tsb-label">TOTAL REGRET RISK</div>
+      <div class="tsb-score" id="totalScoreEl"><span class="numpart">0</span><span class="pt">点</span></div>
+      <div class="tsb-risk" id="totalRiskLabel">—</div>
+      <div class="tsb-msg" id="totalRiskMsg">—</div>
+    </div>
+  </div>
+
+  <!-- Section 2: Radar chart -->
+  <div class="section">
+    <span class="sec-num">02</span>
+    <div class="sec-title">4軸レーダーチャート</div>
+    <div class="radar-wrap">
+      <svg id="radarSvg" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="radar-legend">
+        <span><span class="legend-mark legend-you"></span>あなた</span>
+        <span><span class="legend-mark legend-avg"></span>後悔少ない人の平均</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: 4 axis bars -->
+  <div class="section">
+    <span class="sec-num">03</span>
+    <div class="sec-title">4軸 詳細スコア＆残り猶予</div>
+    <div id="axisBarsHost"></div>
+  </div>
+
+  <!-- Section 4: Future regret timeline -->
+  <div class="section">
+    <span class="sec-num">04</span>
+    <div class="sec-title">将来後悔タイムライン<br><small style="font-size:11px;color:var(--sub);font-weight:400">このまま生きると、何を後悔するか</small></div>
+    <div class="timeline-wrap">
+      <div class="timeline-svg-wrap">
+        <svg class="tl-svg" viewBox="0 0 60 540" xmlns="http://www.w3.org/2000/svg">
+          <line class="timeline-line" x1="30" y1="20" x2="30" y2="520" stroke="#7c3aed" stroke-width="2"/>
+          <circle cx="30" cy="20" r="6" fill="#d4a853"/>
+          <circle cx="30" cy="140" r="5" fill="#7c3aed"/>
+          <circle cx="30" cy="260" r="5" fill="#7c3aed"/>
+          <circle cx="30" cy="380" r="5" fill="#7c3aed"/>
+          <circle cx="30" cy="520" r="6" fill="#ef4444"/>
+        </svg>
+        <div class="tl-points" id="tlPoints"></div>
+      </div>
+      <div class="tl-footer">これらは、今から行動すれば変えられます</div>
+    </div>
+  </div>
+
+  <!-- Section 5: Boundary -->
+  <div class="section">
+    <span class="sec-num">05</span>
+    <div class="sec-title">取り返せる vs 取り返せない</div>
+    <div class="boundary-wrap" id="boundaryHost"></div>
+  </div>
+
+  <!-- Section 6: Type -->
+  <div class="section">
+    <span class="sec-num">06</span>
+    <div class="sec-title">後悔回避 タイプ診断</div>
+    <div class="type-card">
+      <div class="type-inner" id="typeInner">
+        <div class="type-label">YOUR TYPE</div>
+        <div class="type-name" id="typeName">—</div>
+        <div class="type-en" id="typeEn">—</div>
+        <div class="type-desc" id="typeDesc">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 7: Message from 80yo -->
+  <div class="section">
+    <span class="sec-num">07</span>
+    <div class="sec-title">80歳の自分からのメッセージ</div>
+    <div class="message-from-future">
+      <div class="msg-body" id="msgBody"></div>
+    </div>
+  </div>
+
+  <!-- Section 8: 30-day action plan -->
+  <div class="section">
+    <span class="sec-num">08</span>
+    <div class="sec-title">後悔回避 30日アクションプラン</div>
+    <div class="plan-wrap">
+      <div class="plan-lead">最大リスク軸への、最優先アクション</div>
+      <div id="planHost"></div>
+    </div>
+  </div>
+
+  <!-- Eulogy work -->
+  <div class="section">
+    <span class="sec-num">09</span>
+    <div class="sec-title">自分の弔辞ワーク</div>
+    <div class="eulogy-wrap">
+      <div class="eulogy-lead">自分の葬式で、どんな弔辞を読まれたいか？</div>
+      <div class="eulogy-sub">1行でいい。「自分が生きたいゴール」を言語化する最強の問い。<br>※印刷時に含まれます</div>
+      <textarea class="free-input" id="eulogyInput" placeholder="例：彼は、最後まで誰かのために誠実に生きた人だった。"></textarea>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="action-row">
+    <button class="action-btn print-btn" id="printBtn">🖨️ 印刷・PDF保存</button>
+    <button class="action-btn x-btn" id="xShareBtn">𝕏 でシェア</button>
+    <button class="action-btn" id="copyBtn">📋 結果をコピー</button>
+    <button class="action-btn" id="restartBtn">🔄 もう一度診断</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">コピーしました</div>
+
+<!-- Footer -->
+<footer>
+  <div class="disclaim">
+    ※ 本診断は公的データ・研究文献を参考にした自己評価ツールです。実際の後悔・人生の満足度は個人・状況・価値観により大きく異なります。「傾向の把握・自己理解の参考値」としてご活用ください。<br><br>
+    深刻な精神的不調・抑うつ症状がある場合は、臨床心理士・精神科医への相談を推奨します。
+  </div>
+  <div class="help-line">よりそいホットライン：0120-279-338（24時間・無料）</div>
+  <div class="brand">
+    制作：<strong>Takuma</strong>（@Takuma_Kun_）<br>
+    人生を数値化するメディア
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+/* =================== DATA =================== */
+const QUESTIONS = {
+  A: {
+    name: '基盤の後悔リスク',
+    en: 'FOUNDATION REGRET',
+    desc: '健康・お金・教育など、長期的な基盤を築かなかった後悔',
+    src: '出典：Daniel Pink「The Power of Regret」2022年',
+    items: [
+      '健康管理（運動・食事・睡眠）を後回しにしていることが多い',
+      '老後の資産・貯金について、具体的に行動できていない',
+      '学び直し・スキルアップを「いつかやる」と先送りしている',
+      '体の不調を感じても、病院に行かずに放置することがある',
+      '将来のことを真剣に考える時間が、月に1時間もない',
+      '「若い時に◯◯しておけばよかった」と思うことが頻繁にある',
+      '今の生活リズム・習慣が「10年後の自分」につながっていると実感できない'
+    ]
+  },
+  B: {
+    name: '勇気の後悔リスク',
+    en: 'BOLDNESS REGRET',
+    desc: '挑戦しなかったことへの後悔。大胆に行動しなかった後悔',
+    src: '出典：Daniel Pink「The Power of Regret」2022年',
+    items: [
+      '「あの時挑戦していれば」と思うことが今もある',
+      '本当にやりたいことを、安定・世間体・他人の目を理由に諦めてきた',
+      '「失敗が怖くて」動けなかった経験が複数ある',
+      '「もう遅い」「今さら無理」と思って諦めていることがある',
+      '現在の仕事・生き方が、自分が本当に望んだものか自信が持てない',
+      '「これが最後のチャンス」と感じた瞬間に、動けなかったことがある',
+      '10年後も、今と同じ選択をしていると思うと少し虚しい'
+    ]
+  },
+  C: {
+    name: '道徳の後悔リスク',
+    en: 'MORAL REGRET',
+    desc: '倫理・良心に反する行動をしたことへの後悔',
+    src: '出典：Daniel Pink「The Power of Regret」2022年',
+    items: [
+      '過去に誰かを傷つけたことへの罪悪感が、今も残っている',
+      '「ずっと謝れていない」「ずっと感謝を伝えていない」人がいる',
+      '自分の利益のために、誰かを不当に扱ったことがある',
+      '誰かに本当のことを言えず、嘘や誤魔化しで通したことがある',
+      '「あの時こうすべきだった」という良心に反する行動を引きずっている',
+      '自分の価値観に反することを、しぶしぶ続けていることがある',
+      '「正しいことをしなかった」という後悔が、具体的に思い浮かぶ'
+    ]
+  },
+  D: {
+    name: 'つながりの後悔リスク',
+    en: 'CONNECTION REGRET',
+    desc: '人間関係を大切にしなかった後悔。疎遠になった関係への後悔',
+    src: '出典：Daniel Pink「The Power of Regret」2022年',
+    items: [
+      '親・家族との時間を、もっと大切にすべきだったと感じる',
+      '「あの人と連絡を取り直したい」と思いながら、動けていない人がいる',
+      '大切な人の変化・成長を、そばで見れていないと感じる',
+      '友人・仲間との関係が、知らない間に薄れてきている',
+      '「忙しいから」を理由に、大切な人との約束を後回しにしてきた',
+      '「もっと話しておけばよかった」と思う人が、既にいる',
+      '10年後、今の自分の人間関係が「豊かになっている」という確信が持てない'
+    ]
+  }
+};
+
+const OPTION_LABELS = ['ほぼ当てはまらない','少し当てはまる','かなり当てはまる','完全に当てはまる'];
+
+const STATE = {
+  age:32,
+  stage:null,
+  miss:new Set(),
+  answers:{A:[null,null,null,null,null,null,null],B:[null,null,null,null,null,null,null],C:[null,null,null,null,null,null,null],D:[null,null,null,null,null,null,null]},
+  fear:null,
+  pastSelf:''
+};
+
+/* =================== HELPERS =================== */
+const $ = id => document.getElementById(id);
+const LIFE_EXPECT = 82;
+
+function lifePassedPct(age){
+  return Math.min(100, Math.round((age / LIFE_EXPECT) * 100));
+}
+
+function axisScore(axis){
+  const sum = STATE.answers[axis].reduce((s,v)=>s+(v||0),0);
+  return Math.round((sum / 21) * 100);
+}
+
+function totalScore(){
+  const A = axisScore('A'), B = axisScore('B'), C = axisScore('C'), D = axisScore('D');
+  return Math.round((A*1.0 + B*1.2 + C*1.1 + D*1.2) / 4.5);
+}
+
+function riskTier(score){
+  if(score <= 25) return {label:'低', color:'#22c55e', icon:'✅', msg:'後悔リスクは低い状態。今の生き方を大切に。'};
+  if(score <= 50) return {label:'中', color:'#f59e0b', icon:'⚠️', msg:'改善余地あり。早めに動けば後悔は減らせます。'};
+  if(score <= 75) return {label:'高', color:'#f97316', icon:'🚨', msg:'早期対策が必要。このままだと将来の後悔が確定的。'};
+  return {label:'緊急', color:'#ef4444', icon:'🚨', msg:'今すぐ動かないと、後悔が決定的になる状態。'};
+}
+
+function axisTagInfo(score){
+  if(score >= 75) return {tag:'🚨 緊急', color:'#ef4444'};
+  if(score >= 50) return {tag:'⚠️ 要注意', color:'#f97316'};
+  if(score >= 25) return {tag:'△ 低め', color:'#f59e0b'};
+  return {tag:'✅ 安全圏', color:'#22c55e'};
+}
+
+/* =================== STEP 1 =================== */
+function initStep1(){
+  const ageRange = $('ageRange');
+  ageRange.addEventListener('input', () => {
+    STATE.age = +ageRange.value;
+    $('ageVal').textContent = STATE.age;
+    $('restYears').textContent = Math.max(0, LIFE_EXPECT - STATE.age);
+    validateStep1();
+  });
+
+  $('stageGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('.opt-btn');
+    if(!b) return;
+    [...$('stageGrid').children].forEach(c=>c.classList.remove('active'));
+    b.classList.add('active');
+    STATE.stage = b.dataset.stage;
+    validateStep1();
+  });
+
+  $('missGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('.opt-btn');
+    if(!b) return;
+    const key = b.dataset.miss;
+    if(key === 'none'){
+      // 「特にない」は単独選択
+      STATE.miss.clear();
+      [...$('missGrid').children].forEach(c=>c.classList.remove('active'));
+      b.classList.add('active');
+      STATE.miss.add('none');
+    } else {
+      const noneBtn = $('missGrid').querySelector('[data-miss="none"]');
+      noneBtn.classList.remove('active');
+      STATE.miss.delete('none');
+      if(b.classList.contains('active')){
+        b.classList.remove('active');
+        STATE.miss.delete(key);
+      } else {
+        b.classList.add('active');
+        STATE.miss.add(key);
+      }
+    }
+    validateStep1();
+  });
+
+  $('toStep2').addEventListener('click', () => goStep(2));
+}
+
+function validateStep1(){
+  const ok = STATE.stage && STATE.miss.size > 0;
+  $('toStep2').disabled = !ok;
+}
+
+/* =================== STEP 2 =================== */
+function renderQuestions(){
+  const host = $('questionsHost');
+  let html = '';
+  ['A','B','C','D'].forEach((axis, idx) => {
+    const Q = QUESTIONS[axis];
+    html += `<div class="axis-header">
+      <div class="axis-name">${Q.en}</div>
+      <div class="axis-title">軸${'ABCD'[idx]}：${Q.name}</div>
+      <div class="axis-desc">${Q.desc}</div>
+      <div class="axis-src">${Q.src}</div>
+    </div>`;
+    Q.items.forEach((q,i) => {
+      html += `<div class="qcard">
+        <div class="qnum">Q ${axis}-${i+1}</div>
+        <div class="qtext">${q}</div>
+        <div class="qopts" data-axis="${axis}" data-idx="${i}">
+          ${OPTION_LABELS.map((L,v)=>`<button class="qopt" data-v="${v}">${L}</button>`).join('')}
+        </div>
+      </div>`;
+    });
+  });
+  host.innerHTML = html;
+
+  host.addEventListener('click', (e) => {
+    const b = e.target.closest('.qopt');
+    if(!b) return;
+    const wrap = b.parentElement;
+    const axis = wrap.dataset.axis;
+    const idx = +wrap.dataset.idx;
+    const v = +b.dataset.v;
+    [...wrap.children].forEach(c=>c.classList.remove('active'));
+    b.classList.add('active');
+    STATE.answers[axis][idx] = v;
+    validateStep2();
+  });
+
+  $('back2').addEventListener('click', () => goStep(1));
+  $('toStep3').addEventListener('click', () => goStep(3));
+}
+
+function validateStep2(){
+  const allAnswered = ['A','B','C','D'].every(ax => STATE.answers[ax].every(v => v !== null));
+  $('toStep3').disabled = !allAnswered;
+}
+
+/* =================== STEP 3 =================== */
+function initStep3(){
+  $('fearGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('.opt-btn');
+    if(!b) return;
+    [...$('fearGrid').children].forEach(c=>c.classList.remove('active'));
+    b.classList.add('active');
+    STATE.fear = b.dataset.fear;
+    validateStep3();
+  });
+
+  $('pastSelf').addEventListener('input', (e) => {
+    STATE.pastSelf = e.target.value.trim();
+  });
+
+  $('back3').addEventListener('click', () => goStep(2));
+  $('goDiagnose').addEventListener('click', diagnose);
+}
+
+function renderLifeClockMini(){
+  const pct = lifePassedPct(STATE.age);
+  const rest = Math.max(0, LIFE_EXPECT - STATE.age);
+  const C = 2 * Math.PI * 32; // r=32
+  const offset = C * (1 - pct/100);
+  $('lifeClockMini').innerHTML = `
+    <svg viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="32" fill="none" stroke="#1e2d40" stroke-width="6"/>
+      <circle cx="40" cy="40" r="32" fill="none" stroke="#7c3aed" stroke-width="6" stroke-linecap="round"
+        stroke-dasharray="${C}" stroke-dashoffset="${offset}" transform="rotate(-90 40 40)"/>
+      <text x="40" y="44" text-anchor="middle" font-family="Orbitron" font-size="14" font-weight="700" fill="#f0f4f8">${pct}%</text>
+    </svg>
+    <div class="lcm-info">
+      <div class="lcm-label">LIFE PASSED</div>
+      <div class="lcm-val">${pct}<span style="font-size:14px;color:var(--sub)">%</span></div>
+      <div class="lcm-sub">残り約 <strong style="color:var(--gold);font-family:'Orbitron'">${rest}</strong> 年（82歳基準）</div>
+    </div>`;
+}
+
+function validateStep3(){
+  $('goDiagnose').disabled = !STATE.fear;
+}
+
+/* =================== NAVIGATION =================== */
+function goStep(n){
+  [1,2,3].forEach(i => {
+    $('step'+i).hidden = (i !== n);
+    $('ps'+i).classList.toggle('active', i <= n);
+    $('psl'+i).classList.toggle('active', i === n);
+  });
+  if(n === 3) renderLifeClockMini();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* =================== DIAGNOSIS =================== */
+function diagnose(){
+  ['step1','step2','step3'].forEach(s => $(s).hidden = true);
+  document.querySelector('.progress').style.display = 'none';
+  document.querySelector('.prog-step-label').style.display = 'none';
+  $('result').hidden = false;
+  window.scrollTo({top:0, behavior:'smooth'});
+  renderResult();
+}
+
+/* =================== RESULT RENDER =================== */
+function renderResult(){
+  const A = axisScore('A'), B = axisScore('B'), C = axisScore('C'), D = axisScore('D');
+  const total = totalScore();
+  STATE._scores = {A,B,C,D,total};
+
+  renderLifeClockBig();
+  renderTotalScore(total);
+  renderRadar(A,B,C,D);
+  renderAxisBars(A,B,C,D);
+  renderTimeline(A,B,C,D);
+  renderBoundary();
+  renderType(A,B,C,D);
+  renderMessage(A,B,C,D);
+  renderPlan(A,B,C,D);
+  initActionButtons();
+}
+
+function renderLifeClockBig(){
+  const pct = lifePassedPct(STATE.age);
+  const rest = Math.max(0, LIFE_EXPECT - STATE.age);
+  const C = 2 * Math.PI * 85;
+  const offset = C * (1 - pct/100);
+  $('lifeClockBig').innerHTML = `
+    <svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="85" fill="none" stroke="#1e2d40" stroke-width="12"/>
+      <circle cx="100" cy="100" r="85" fill="none" stroke="#7c3aed" stroke-width="12" stroke-linecap="round"
+        stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 100 100)" id="lifeRing"
+        style="transition:stroke-dashoffset 1.5s cubic-bezier(.2,.8,.3,1)"/>
+      <text x="100" y="92" text-anchor="middle" font-family="Orbitron" font-size="36" font-weight="900" fill="#f0f4f8" id="lifePctText">0%</text>
+      <text x="100" y="112" text-anchor="middle" font-size="10" fill="#94a5b8" font-family="Noto Sans JP">人生が経過しました</text>
+      <text x="100" y="132" text-anchor="middle" font-size="10" fill="#d4a853" font-family="Orbitron" font-weight="700">残り約 ${rest} 年</text>
+    </svg>
+    <div class="lcb-bottom-text">現在 <strong>${STATE.age}歳</strong>／予測寿命 <strong>${LIFE_EXPECT}歳</strong></div>`;
+  // Animate
+  requestAnimationFrame(() => {
+    const ring = $('lifeRing');
+    ring.style.strokeDashoffset = offset;
+    countText($('lifePctText'), 0, pct, 1500, v => v + '%');
+  });
+}
+
+function countText(el, from, to, duration, formatter){
+  const start = performance.now();
+  function step(t){
+    const p = Math.min(1, (t - start) / duration);
+    const v = Math.floor(from + (to - from) * p);
+    el.textContent = formatter ? formatter(v) : v;
+    if(p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function renderTotalScore(score){
+  const tier = riskTier(score);
+  $('totalRiskLabel').textContent = `後悔リスク：${tier.label}`;
+  $('totalRiskLabel').style.color = tier.color;
+  $('totalRiskMsg').textContent = tier.msg;
+  const scoreEl = $('totalScoreEl').querySelector('.numpart');
+  scoreEl.textContent = '0';
+  scoreEl.style.color = tier.color;
+  // Count up with glow
+  const start = performance.now();
+  const dur = 2000;
+  function tick(t){
+    const p = Math.min(1, (t - start) / dur);
+    const v = Math.floor(score * p);
+    scoreEl.textContent = v;
+    scoreEl.style.textShadow = `0 0 ${10 + p*30}px ${tier.color}90`;
+    if(p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function renderRadar(A,B,C,D){
+  const svg = $('radarSvg');
+  const cx = 160, cy = 160, R = 110;
+  // 4 axes: top=A(0), right=B(90), bottom=C(180), left=D(270)
+  const points = [
+    {ax:'A', score:A, angle:-Math.PI/2, label:'基盤'},
+    {ax:'B', score:B, angle:0, label:'勇気'},
+    {ax:'C', score:C, angle:Math.PI/2, label:'道徳'},
+    {ax:'D', score:D, angle:Math.PI, label:'つながり'}
+  ];
+  let html = '';
+  // Grid (4 levels)
+  [0.25,0.5,0.75,1].forEach(lv => {
+    const pts = points.map(p => {
+      const x = cx + Math.cos(p.angle) * R * lv;
+      const y = cy + Math.sin(p.angle) * R * lv;
+      return `${x},${y}`;
+    }).join(' ');
+    html += `<polygon points="${pts}" fill="none" stroke="rgba(148,165,184,.18)" stroke-width="1"/>`;
+  });
+  // Axis lines
+  points.forEach(p => {
+    const x = cx + Math.cos(p.angle) * R;
+    const y = cy + Math.sin(p.angle) * R;
+    html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(148,165,184,.2)" stroke-width="1"/>`;
+  });
+  // Average (gold dashed) — assume 25
+  const avgPts = points.map(p => {
+    const r = R * (25/100);
+    return `${cx + Math.cos(p.angle)*r},${cy + Math.sin(p.angle)*r}`;
+  }).join(' ');
+  html += `<polygon points="${avgPts}" fill="none" stroke="#d4a853" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/>`;
+  // You (purple, animated)
+  const youPts = points.map(p => {
+    const r = R * (p.score/100);
+    return `${cx + Math.cos(p.angle)*r},${cy + Math.sin(p.angle)*r}`;
+  }).join(' ');
+  const centerPts = points.map(() => `${cx},${cy}`).join(' ');
+  html += `<polygon id="youPoly" points="${centerPts}" fill="rgba(124,58,237,0.3)" stroke="#7c3aed" stroke-width="2" style="transition:all 1.5s cubic-bezier(.2,.8,.3,1)"/>`;
+  // Vertices
+  points.forEach(p => {
+    const r = R * (p.score/100);
+    const x = cx + Math.cos(p.angle)*r;
+    const y = cy + Math.sin(p.angle)*r;
+    html += `<circle cx="${x}" cy="${y}" r="4" fill="#d4a853" stroke="#7c3aed" stroke-width="1.5" opacity="0" class="radar-dot" style="transition:opacity .5s"/>`;
+  });
+  // Labels
+  const labelPos = [
+    {x:cx, y:cy-R-14, txt:'基盤'},
+    {x:cx+R+22, y:cy+4, txt:'勇気'},
+    {x:cx, y:cy+R+22, txt:'道徳'},
+    {x:cx-R-22, y:cy+4, txt:'つながり'}
+  ];
+  labelPos.forEach(l => {
+    html += `<text x="${l.x}" y="${l.y}" text-anchor="middle" font-size="12" fill="#f0f4f8" font-weight="700" font-family="Noto Sans JP">${l.txt}</text>`;
+  });
+  // Score labels
+  const scorePos = [
+    {x:cx, y:cy-R-30, val:A},
+    {x:cx+R+22, y:cy-12, val:B},
+    {x:cx, y:cy+R+38, val:C},
+    {x:cx-R-22, y:cy-12, val:D}
+  ];
+  scorePos.forEach(l => {
+    html += `<text x="${l.x}" y="${l.y}" text-anchor="middle" font-size="11" fill="#d4a853" font-family="Orbitron" font-weight="700">${l.val}</text>`;
+  });
+
+  svg.innerHTML = html;
+  // Animate
+  setTimeout(() => {
+    $('youPoly').setAttribute('points', youPts);
+    document.querySelectorAll('.radar-dot').forEach((d,i) => {
+      setTimeout(() => d.style.opacity = '1', 800 + i*150);
+    });
+  }, 200);
+}
+
+function renderAxisBars(A,B,C,D){
+  const data = [
+    {axis:'A', name:'基盤の後悔リスク', en:'FOUNDATION', score:A, yuyo:axisAYuyo()},
+    {axis:'B', name:'勇気の後悔リスク', en:'BOLDNESS', score:B, yuyo:axisBYuyo()},
+    {axis:'C', name:'道徳の後悔リスク', en:'MORAL', score:C, yuyo:axisCYuyo()},
+    {axis:'D', name:'つながりの後悔リスク', en:'CONNECTION', score:D, yuyo:axisDYuyo()}
+  ];
+  let html = '';
+  data.forEach((d,i) => {
+    const info = axisTagInfo(d.score);
+    html += `<div class="axis-bar-card" style="animation:tlFade .5s ease ${i*0.15}s backwards">
+      <div class="abc-head">
+        <div>
+          <div class="abc-name">${d.name}</div>
+          <span class="abc-en">${d.en} REGRET</span>
+        </div>
+        <div class="abc-score" style="color:${info.color}">${d.score}<span style="font-size:11px;color:var(--sub)">点</span></div>
+      </div>
+      <div class="abc-bar"><div class="abc-fill" data-w="${d.score}" style="background:linear-gradient(90deg,${info.color}88,${info.color})"></div></div>
+      <div class="abc-status">
+        <span class="abc-tag" style="color:${info.color}">${info.tag}</span>
+        <span class="abc-yuyo">${d.yuyo}</span>
+      </div>
+    </div>`;
+  });
+  $('axisBarsHost').innerHTML = html;
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.abc-fill').forEach((f,i) => {
+      setTimeout(() => f.style.width = f.dataset.w + '%', i * 180);
+    });
+  }, 200);
+}
+
+function axisAYuyo(){
+  const age = STATE.age;
+  if(age >= 60) return `${60-age < 0 ? '残り時間が少ない':'今が最後の'}積み上げ期`;
+  return `60歳まで残り${60-age}年。今から積み上げ可能`;
+}
+function axisBYuyo(){
+  const age = STATE.age;
+  if(age >= 55) return '挑戦の現実的な猶予は短くなっています';
+  return `55歳まで残り${55-age}年。今が最も動きやすい`;
+}
+function axisCYuyo(){
+  return '謝罪・感謝は年齢問わず、今すぐ動ける';
+}
+function axisDYuyo(){
+  return '相手が生きている間に。今日から動ける最優先項目';
+}
+
+function renderTimeline(A,B,C,D){
+  // Determine highest-score axis & age-based timeline messages
+  const scores = {A,B,C,D};
+  const sortedAxes = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const topAxis = sortedAxes[0][0];
+  const secondAxis = sortedAxes[1][0];
+
+  const age = STATE.age;
+  const ages = [
+    {y:age, label:'現在', top:8},
+    {y:Math.min(age+10, 80), label:`${Math.min(age+10, 80)}歳`, top:128},
+    {y:Math.min(age+20, 80), label:`${Math.min(age+20, 80)}歳`, top:248},
+    {y:Math.min(age+30, 80), label:`${Math.min(age+30, 80)}歳`, top:368},
+    {y:80, label:'臨終の時', top:506}
+  ];
+
+  const msgsByAxis = {
+    A: [
+      '体の不調が積み重なり始める',
+      '健康診断で複数の指摘が出る',
+      '「もっと早く対策すれば」を本気で実感',
+      '「老後の準備が全然足りなかった」と気づく時には遅い'
+    ],
+    B: [
+      '「あの時もし挑戦していれば」が止まらない',
+      '挑戦の選択肢が現実的に減ってくる',
+      '今と変わらない景色に虚しさが増す',
+      '「自分に正直に生きればよかった」'
+    ],
+    C: [
+      'まだ謝れていない人の姿が頻繁に浮かぶ',
+      '一部の人とは、もう連絡が取れなくなっている',
+      '「正しいことをしなかった」が重くのしかかる',
+      '「あの人に感謝を伝えておけばよかった」'
+    ],
+    D: [
+      '親の老いを感じる。話せる時間が確実に減る',
+      '友人の何人かと、永遠に会えなくなっている',
+      '大切な人の変化を、そばで見れなかったと気づく',
+      '「もっと話しておけばよかった」が最後の後悔'
+    ]
+  };
+  const topMsgs = msgsByAxis[topAxis];
+  const secondMsgs = msgsByAxis[secondAxis];
+
+  const points = [
+    {label:`現在（${age}歳）`, msg:'今この瞬間。すべての選択がここから始まる', cls:''},
+    {label:`${Math.min(age+10, 80)}歳（10年後）`, msg:topMsgs[0], cls:''},
+    {label:`${Math.min(age+20, 80)}歳（20年後）`, msg:secondMsgs[1], cls:''},
+    {label:`${Math.min(age+30, 80)}歳（30年後）`, msg:topMsgs[2], cls:''},
+    {label:'臨終の時', msg:topMsgs[3], cls:'final'}
+  ];
+
+  const host = $('tlPoints');
+  host.innerHTML = points.map((p,i) => `
+    <div class="tl-point" style="top:${[0,120,240,360,494][i]}px">
+      <div class="tl-age">${p.label}</div>
+      <div class="tl-msg ${p.cls}">${p.msg}</div>
+    </div>
+  `).join('');
+
+  // Stagger appearance
+  setTimeout(() => {
+    document.querySelectorAll('.tl-point').forEach((el,i) => {
+      setTimeout(() => el.classList.add('show'), i * 400);
+    });
+  }, 800);
+}
+
+function renderBoundary(){
+  const age = STATE.age;
+  const items = [];
+  // A: until 60
+  if(age < 60){
+    items.push({type:'ok', name:'基盤（健康・お金・学び）', detail:`60歳まで残り${60-age}年。まだ積み上げられる`});
+  } else {
+    items.push({type:'urgent', name:'基盤（健康・お金・学び）', detail:'積み上げ期は過ぎつつある。今できることに集中'});
+  }
+  // B: until 55
+  if(age < 55){
+    items.push({type:'ok', name:'勇気（挑戦・本当にやりたいこと）', detail:`55歳まで残り${55-age}年。今が一番動きやすい`});
+  } else {
+    items.push({type:'urgent', name:'勇気（挑戦・本当にやりたいこと）', detail:'大胆な挑戦の窓は狭まる。小さく確実に動く段階へ'});
+  }
+  // C: always now
+  items.push({type:'ok', name:'道徳（謝罪・感謝）', detail:'今日できる。手段を選ばず、今週中に連絡を'});
+  // D: most urgent
+  items.push({type:'urgent', name:'つながり（大切な人との時間）', detail:'最も緊急。相手が生きているうちに、今すぐ動く'});
+
+  const html = `
+    <div class="bw-head">
+      <div class="bw-age">${age}歳のあなたが、今からできること</div>
+    </div>
+    ${items.map(it => `
+      <div class="bw-row">
+        <div class="bw-icon ${it.type}">${it.type === 'ok' ? '✓' : '!'}</div>
+        <div class="bw-info">
+          <div class="bw-name">${it.name}</div>
+          <div class="bw-detail">${it.detail}</div>
+        </div>
+      </div>
+    `).join('')}
+    <div class="bw-warn">⚠ 時間は、思っているより短い</div>
+  `;
+  $('boundaryHost').innerHTML = html;
+}
+
+function renderType(A,B,C,D){
+  let typeName, typeEn, typeDesc;
+  // 5タイプ判定
+  if(A <= 30 && B <= 30 && C <= 30 && D <= 30){
+    typeName = 'バランス後悔回避型';
+    typeEn = 'BALANCED REGRET-FREE';
+    typeDesc = '4軸すべてが30点以下。\n後悔リスクが低い、稀有な状態。現在の生き方を大切にしながら、さらに人生を豊かにするフェーズ。\n「現状維持」ではなく「現状の質を上げる」段階に入っています。';
+  } else if(D > A && D > B && D > C && D >= 60){
+    typeName = '孤独型';
+    typeEn = 'LONELY TYPE';
+    typeDesc = 'つながりの後悔リスクが突出。人とのつながりを後回しにしてきたパターン。\n仕事・お金・スキルより先に、今日誰かに連絡することが最優先。\n人間関係の後悔は、相手の時間が止まると永遠に取り返せない。';
+  } else if(C >= 60 && C >= A && C >= B){
+    typeName = '罪悪感型';
+    typeEn = 'GUILT TYPE';
+    typeDesc = '謝れていない・感謝できていない後悔を抱えている。\n解決できる後悔が、一番もったいない。今週中に動く。\n道徳の後悔は、行動さえすれば「今この瞬間に」消すことができる。';
+  } else if(B >= 50 && A < 40){
+    typeName = '全力疾走型';
+    typeEn = 'FULL-SPRINT TYPE';
+    typeDesc = '挑戦はしている。でも基盤（健康・お金）の積み上げが追いついていない。\n疾走しながら、土台も同時に固める段階。\n挑戦を諦めずに、健康と資産の積み上げを並行する仕組みが必要。';
+  } else if(A >= 50 && B >= 50){
+    typeName = '思考停止型';
+    typeEn = 'STAGNANT TYPE';
+    typeDesc = '分かっているけど、動けていない。\nいつか動くつもりの「いつか」は来ない。\n今週1つだけ、動き始める。完璧でなくていい。第一歩が、すべてを変える。';
+  } else {
+    // Fallback: 最高スコアの軸で分類
+    const scores = {A,B,C,D};
+    const top = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+    if(top === 'A'){
+      typeName = '基盤未着手型';
+      typeEn = 'FOUNDATION-NEGLECT TYPE';
+      typeDesc = '長期的な基盤（健康・お金・学び）の積み上げが、最も後回しになっている。\n今日できる1つから始める。健診の予約、家計簿アプリ、1冊の本。\n10年後の自分は、今日の小さな一歩を必ず感謝する。';
+    } else if(top === 'B'){
+      typeName = '安全志向型';
+      typeEn = 'SAFE-PLAY TYPE';
+      typeDesc = '挑戦よりも安定・世間体を優先してきたパターン。\n「失敗しなかった」のではなく「挑戦しなかった」の後悔が積もる前に動く。\n小さな挑戦から始める。やってみる、というだけで未来は変わる。';
+    } else if(top === 'C'){
+      typeName = '良心引きずり型';
+      typeEn = 'CONSCIENCE-WEIGHT TYPE';
+      typeDesc = '過去の行動への罪悪感が、今も重い。\n解決可能な後悔から取り掛かる。1つ謝罪、1つ感謝。\nそれだけで、自分の中の重さは大きく変わる。';
+    } else {
+      typeName = 'つながり後回し型';
+      typeEn = 'CONNECTION-DEFER TYPE';
+      typeDesc = '忙しさを理由に、大切な人との時間を後回しにしている。\n相手の人生にも、確実に終わりがある。\n今日連絡する。今週会う約束を入れる。それが最も後悔しない選択。';
+    }
+  }
+  $('typeName').textContent = typeName;
+  $('typeEn').textContent = typeEn;
+  $('typeDesc').textContent = typeDesc;
+  setTimeout(() => $('typeInner').classList.add('show'), 300);
+}
+
+function renderMessage(A,B,C,D){
+  const scores = {A,B,C,D};
+  const top = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const age = STATE.age;
+  let msg = '';
+
+  const messagesByTop = {
+    A: `あの頃、なぜ運動しなかった。\n\n60代に入った時、\n体がついてこなくなった。\n\nやりたいことはたくさんあった。\nでも体が言うことを聞かない。\n\n${age}代のあなたは、\nまだ間に合う。\n\n健診の予約を、今日入れてくれ。\nそれだけでいい。\n\nそれが、80歳の俺からの、\n一番伝えたいことだ。`,
+    B: `あの仕事、やってよかった。\n\n失敗した。でも後悔してない。\n\n後悔してるのは、\nやらなかった方の話だ。\n\n${age}歳のあなたに言いたい。\n\nやれ。とにかく、やれ。\n\n失敗は、思ったほど怖くない。\nやらなかった後悔の方が、\nずっと、ずっと重い。`,
+    C: `あの人に、謝った？\n\nまだなら、今日連絡してくれ。\n\n手段は何でもいい。\nLINEでも、手紙でも、電話でも。\n\n「あの時はごめん」\n「ずっと感謝してた」\n\nそれだけで、人生の重さが変わる。\n\nもう連絡が取れない人が、\n俺にはいる。\n\nあなたには、まだいる。\n今日、動いてくれ。`,
+    D: `お母さんに電話した？\n\nあの頃、忙しいのは分かる。\nでも、電話1本は10分で済んだ。\n\n今、お母さんはもういない。\nあの時の10分が、ずっと\n頭を離れない。\n\n頼む。\n今日、電話してくれ。\n\n大切な人の時間は、\n思っているより、ずっと早く、\n終わる。`
+  };
+  msg = messagesByTop[top];
+
+  // Add user's own message from past if provided
+  if(STATE.pastSelf){
+    msg += `\n\n— 追伸 —\n10年前のあなたへの言葉：\n「${STATE.pastSelf}」\n\nそれを、今のあなたにも贈ろう。`;
+  }
+
+  const body = $('msgBody');
+  body.innerHTML = '<span class="cursor"></span>';
+  let i = 0;
+  function typeChar(){
+    if(i >= msg.length){
+      body.innerHTML = msg.replace(/\n/g, '<br>') + '<span class="cursor"></span>';
+      return;
+    }
+    body.innerHTML = msg.substring(0, i+1).replace(/\n/g, '<br>') + '<span class="cursor"></span>';
+    i++;
+    setTimeout(typeChar, 45);
+  }
+  setTimeout(typeChar, 800);
+}
+
+function renderPlan(A,B,C,D){
+  const scores = {A,B,C,D};
+  const top = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+
+  const plans = {
+    A: [
+      {p:'TODAY（今日）', items:['健診の予約を入れる（30分でできる）','体重・血圧を1回測る']},
+      {p:'WEEK 1（今週）', items:['家計簿アプリを開いて今月の支出を確認','睡眠時間を1日30分長く取る']},
+      {p:'WEEK 2-3（今月）', items:['NISA口座の開設または積立設定を確認','週2回の運動習慣を始める（10分でOK）']},
+      {p:'MONTH 2-3（90日以内）', items:['「10年後の自分のために」始めることを1つ決める','健康診断の結果を医師と相談する']}
+    ],
+    B: [
+      {p:'TODAY（今日）', items:['「本当にやりたいこと」を3行だけ書き出す','その理由を1行添える']},
+      {p:'WEEK 1（今週）', items:['それを実現した人のコンテンツを1時間読む・見る','「できない理由」と「できるための条件」を分けて書く']},
+      {p:'WEEK 2-3（今月）', items:['「第一歩」になる小さい行動を1つとる（連絡・申込・購入）','失敗してもいい範囲で、何かを始める']},
+      {p:'MONTH 2-3（90日以内）', items:['「やめるべきこと」も1つ決める','3ヶ月後の自分にコミットする1つを決める']}
+    ],
+    C: [
+      {p:'TODAY（今日）', items:['「謝れていない・感謝を伝えていない人」の名前を書く','そのうち1人にどう連絡するか決める']},
+      {p:'WEEK 1（今週）', items:['その1人に、手段を選ばずに連絡する','伝えるべき言葉を、声に出して練習する']},
+      {p:'WEEK 2-3（今月）', items:['自分の価値観に反することを1つ、やめる決断をする','「正しいと信じる行動」を1日1回する']},
+      {p:'MONTH 2-3（90日以内）', items:['「自分が誇れる行動をとれた」と感じる日を週1回作る','過去の後悔を1つ、行動で解消する']}
+    ],
+    D: [
+      {p:'TODAY（今日）', items:['「もっと話したい・会いたい」人に、今すぐ連絡する','親・家族のうち1人に「元気？」とメッセージ']},
+      {p:'WEEK 1（今週）', items:['親・家族に近況を聞く電話を1回かける','疎遠になった友人に「久しぶり」のメッセージを送る']},
+      {p:'WEEK 2-3（今月）', items:['大切な人と「会う予定」を今月中にカレンダーに入れる','SNSではなく直接話す時間を1時間以上作る']},
+      {p:'MONTH 2-3（90日以内）', items:['親・家族と「ちゃんと話す時間」を作る','3ヶ月後も「連絡を取り続ける人」を3人決める']}
+    ]
+  };
+
+  const plan = plans[top];
+  let html = '';
+  plan.forEach(section => {
+    html += `<div class="plan-section">
+      <div class="plan-period"><span class="pp-icon"></span>${section.p}</div>
+      ${section.items.map((it,i)=>`
+        <div class="plan-item" data-id="${section.p}_${i}">
+          <div class="plan-check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+          <div class="plan-text">${it}</div>
+        </div>
+      `).join('')}
+    </div>`;
+  });
+  $('planHost').innerHTML = html;
+
+  $('planHost').addEventListener('click', (e) => {
+    const item = e.target.closest('.plan-item');
+    if(!item) return;
+    item.classList.toggle('done');
+  });
+}
+
+/* =================== ACTIONS =================== */
+function initActionButtons(){
+  $('printBtn').addEventListener('click', () => window.print());
+  $('xShareBtn').addEventListener('click', shareX);
+  $('copyBtn').addEventListener('click', copyResult);
+  $('restartBtn').addEventListener('click', () => location.reload());
+}
+
+function shareX(){
+  const s = STATE._scores;
+  const tier = riskTier(s.total);
+  const axes = {A:'基盤', B:'勇気', C:'道徳', D:'つながり'};
+  const top = Object.entries({A:s.A,B:s.B,C:s.C,D:s.D}).sort((a,b)=>b[1]-a[1])[0][0];
+  let text;
+  if(s.total >= 75){
+    text = `人生の後悔スコアを診断したら${s.total}点（後悔リスク：${tier.label}）\n\n一番リスクが高かった後悔：${axes[top]}の後悔\n\n80歳の自分からのメッセージが\n思ったより刺さった\n\n#後悔スコア #人生診断 #Takuma`;
+  } else if(s.total <= 25){
+    text = `人生の後悔スコアを診断したら${s.total}点（後悔リスク：${tier.label}）\n\n後悔リスクが低い状態。\n今の生き方を大切にしながら\nさらに豊かにするフェーズ\n\n#後悔スコア #人生診断 #Takuma`;
+  } else {
+    text = `人生の後悔スコアを診断したら${s.total}点（後悔リスク：${tier.label}）\n\n一番リスクが高かった後悔：${axes[top]}の後悔\n\n80歳の自分からのメッセージが\n思ったより刺さった\n\n#後悔スコア #人生診断 #Takuma`;
+  }
+  const url = `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+function copyResult(){
+  const s = STATE._scores;
+  const tier = riskTier(s.total);
+  const text = `【人生の後悔スコア 診断結果】
+総合スコア：${s.total}点（リスク：${tier.label}）
+
+▼ 4軸スコア
+・基盤の後悔：${s.A}点
+・勇気の後悔：${s.B}点
+・道徳の後悔：${s.C}点
+・つながりの後悔：${s.D}点
+
+▼ 人生時計
+現在${STATE.age}歳／人生${lifePassedPct(STATE.age)}%経過／残り約${LIFE_EXPECT-STATE.age}年
+
+#後悔スコア #人生診断 #Takuma`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const t = $('toast');
+    t.textContent = 'コピーしました';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  }).catch(() => {
+    const t = $('toast');
+    t.textContent = 'コピーに失敗しました';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  });
+}
+
+/* =================== INIT =================== */
+document.addEventListener('DOMContentLoaded', () => {
+  initStep1();
+  renderQuestions();
+  initStep3();
+});
+</script>
+</body>
+</html>
